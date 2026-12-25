@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISTA Hub — منصة متدربي التكوين المهني</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <span class="brand__mark">IH</span>
+        <div>
+          <h1 class="brand__title">ISTA Hub</h1>
+          <p class="brand__sub">امتحانات • مشاريع • تداريب • جداول</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="الأقسام">
+        <button class="nav__btn is-active" data-tab="archive">الأرشيف</button>
+        <button class="nav__btn" data-tab="projects">المشاريع</button>
+        <button class="nav__btn" data-tab="schedule">جدولي</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    <!-- قسم الأرشيف -->
+    <section id="tab-archive" class="panel is-active">
+      <div class="toolbar">
+        <input id="searchInput" class="input" type="search" placeholder="ابحث عن EFM، EFF، مادة أو مشروع..." />
+        <select id="branchSelect" class="select">
+          <option value="all">كل الشعب</option>
+          <option value="DD">Développement Digital</option>
+          <option value="ID">Infrastructure Digitale</option>
+          <option value="GE">Gestion des Entreprises</option>
+        </select>
+        <select id="typeSelect" class="select">
+          <option value="all">الكل</option>
+          <option value="EFM">EFM</option>
+          <option value="EFF">EFF</option>
+          <option value="Résumé">ملخص</option>
+        </select>
+      </div>
+
+      <div id="archiveGrid" class="grid"></div>
+    </section>
+
+    <!-- قسم المشاريع -->
+    <section id="tab-projects" class="panel">
+      <div class="section-head">
+        <h2>مشاريع واقعية (Mini-Projets & PFE)</h2>
+        <p class="muted">أمثلة مبنية على مشاكل حقيقية مع التقنيات المستعملة.</p>
+      </div>
+      <div id="projectsGrid" class="grid"></div>
+    </section>
+
+    <!-- قسم الجدول -->
+    <section id="tab-schedule" class="panel">
+      <div class="section-head">
+        <h2>منظم الحصص والقاعات</h2>
+        <p class="muted">كيتحفظ تلقائياً في المتصفح ديالك.</p>
+      </div>
+
+      <form id="scheduleForm" class="schedule-form">
+        <input id="dayInput" class="input" type="text" placeholder="اليوم (مثلاً: الثلاثاء)" required />
+        <input id="timeInput" class="input" type="text" placeholder="التوقيت (مثلاً: 11:00 - 13:30)" required />
+        <input id="moduleInput" class="input" type="text" placeholder="المادة / الوحدة" required />
+        <input id="roomInput" class="input" type="text" placeholder="القاعة أو Remote" required />
+        <button class="btn" type="submit">إضافة حصة</button>
+      </form>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>اليوم</th>
+              <th>التوقيت</th>
+              <th>المادة</th>
+              <th>القاعة</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
