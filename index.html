@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ISTA Hub</title>
+  <title>ISTA Hub — نموذج تجريبي</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -13,12 +13,14 @@
         <span class="brand__mark">IH</span>
         <div>
           <h1 class="brand__title">ISTA Hub</h1>
-          <p class="brand__sub">امتحانات • مشاريع • جداول</p>
+          <p class="brand__sub">الشعب • امتحانات • استعمالات الزمن</p>
         </div>
       </div>
 
       <nav class="nav" aria-label="الأقسام">
-        <button class="nav__btn is-active" data-tab="archive">الأرشيف</button>
+        <button class="nav__btn is-active" data-tab="branches">الشعب</button>
+        <button class="nav__btn" data-tab="archive">الأرشيف</button>
+        <button class="nav__btn" data-tab="timetables">استعمالات الزمن</button>
         <button class="nav__btn" data-tab="projects">المشاريع</button>
         <button class="nav__btn" data-tab="schedule">جدولي</button>
       </nav>
@@ -26,7 +28,17 @@
   </header>
 
   <main class="container main">
-    <section id="tab-archive" class="panel is-active">
+    <!-- قسم الشعب -->
+    <section id="tab-branches" class="panel is-active">
+      <div class="section-head">
+        <h2>الشعب المتوفرة (نموذج)</h2>
+        <p class="muted">اختار شعبة باش تشوف الوحدات الأساسية ديالها وتمشي مباشرة للأرشيف أو استعمال الزمن.</p>
+      </div>
+      <div id="branchesGrid" class="grid"></div>
+    </section>
+
+    <!-- قسم الأرشيف -->
+    <section id="tab-archive" class="panel">
       <div class="toolbar">
         <input id="searchInput" class="input" type="search" placeholder="ابحث عن EFM، EFF، مادة..." />
         <select id="branchSelect" class="select">
@@ -34,6 +46,7 @@
           <option value="DD">Développement Digital</option>
           <option value="ID">Infrastructure Digitale</option>
           <option value="GE">Gestion des Entreprises</option>
+          <option value="CG">Commerce & Gestion</option>
         </select>
         <select id="typeSelect" class="select">
           <option value="all">الكل</option>
@@ -45,6 +58,43 @@
       <div id="archiveGrid" class="grid"></div>
     </section>
 
+    <!-- قسم استعمالات الزمن الجاهزة -->
+    <section id="tab-timetables" class="panel">
+      <div class="section-head">
+        <h2>استعمالات الزمن النموذجية</h2>
+        <p class="muted">اختار الشعبة والسنة باش يطلع ليك استعمال الزمن التجريبي.</p>
+      </div>
+
+      <div class="toolbar toolbar--2">
+        <select id="ttBranchSelect" class="select">
+          <option value="DD">Développement Digital (DD / DDM)</option>
+          <option value="ID">Infrastructure Digitale (ID)</option>
+          <option value="GE">Gestion des Entreprises (GE)</option>
+        </select>
+        <select id="ttYearSelect" class="select">
+          <option value="1">السنة الأولى</option>
+          <option value="2">السنة الثانية</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>اليوم</th>
+              <th>الفترة</th>
+              <th>التوقيت</th>
+              <th>الوحدة / المادة</th>
+              <th>القاعة</th>
+              <th>النمط</th>
+            </tr>
+          </thead>
+          <tbody id="timetableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- قسم المشاريع -->
     <section id="tab-projects" class="panel">
       <div class="section-head">
         <h2>مشاريع واقعية</h2>
@@ -53,10 +103,11 @@
       <div id="projectsGrid" class="grid"></div>
     </section>
 
+    <!-- قسم جدولي الخاص -->
     <section id="tab-schedule" class="panel">
       <div class="section-head">
-        <h2>منظم الحصص</h2>
-        <p class="muted">كيتحفظ تلقائياً في المتصفح.</p>
+        <h2>جدولي الخاص</h2>
+        <p class="muted">كيتحفظ غير في المتصفح ديالك (نموذج تجريبي).</p>
       </div>
 
       <form id="scheduleForm" class="schedule-form">
